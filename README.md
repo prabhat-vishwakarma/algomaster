@@ -86,6 +86,8 @@ Progress is saved in browser LocalStorage (`algomaster_progress_v1`). You can ex
 
 ## Current status
 
+- **Live site:** https://prabhat-vishwakarma.github.io/algomaster/
+- **Repository:** https://github.com/prabhat-vishwakarma/algomaster
 - 142 curated problem entries, each with a real C++17 solution, concrete complexity, and an explanation.
 - 36 visualizers with distinct step engines for sorting, searching, arrays, data structures, trees, graphs, recursion/backtracking, and DP.
 - Search is loaded on demand, keeping the initial bundle small.
