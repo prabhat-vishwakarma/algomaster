@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f7faf9;
+  --bg-elevated: #ffffff;
+  --bg-muted: #eef5f3;
+  --fg: #14211f;
+  --fg-muted: #52625e;
+  --border: #d7e5e1;
+  --primary: #0f766e;
+  --primary-soft: #d9f0ec;
+  --accent: #d97706;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --code-bg: #f3f7f6;
+  --shadow: 0 1px 2px rgba(20, 33, 31, 0.04), 0 8px 24px rgba(20, 33, 31, 0.04);
+  --radius: 14px;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0f1716;
+  --bg-elevated: #162120;
+  --bg-muted: #1a2927;
+  --fg: #ecf5f3;
+  --fg-muted: #9fb1ac;
+  --border: #29413d;
+  --primary: #2dd4bf;
+  --primary-soft: #163b37;
+  --accent: #fbbf24;
+  --danger: #f87171;
+  --success: #4ade80;
+  --code-bg: #12201e;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 10px 28px rgba(0, 0, 0, 0.24);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+code, pre, .font-mono {
+  font-family: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+}
+
+pre {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.container-page {
+  width: min(1280px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .container-page {
+    width: min(1280px, calc(100% - 32px));
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link:focus {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  width: auto;
+  height: auto;
+  padding: 10px 14px;
+  background: var(--bg-elevated);
+  color: var(--fg);
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  z-index: 1000;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Utility-like tokens for use in plain CSS */
+.surface {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.muted { color: var(--fg-muted); }
+
+.prose-content p { margin: 0 0 0.9rem; color: var(--fg-muted); line-height: 1.75; }
+.prose-content h3 { margin: 1.25rem 0 0.5rem; font-size: 1.05rem; color: var(--fg); }
+.prose-content ul { margin: 0.25rem 0 1rem 1.2rem; color: var(--fg-muted); line-height: 1.75; }
+.prose-content li { margin-bottom: 0.35rem; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #b9cdc8; border-radius: 999px; }
+.dark ::-webkit-scrollbar-thumb { background: #3a5853; }
