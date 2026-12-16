@@ -3,37 +3,37 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f7faf9;
+  --bg: #f5f5f5;
   --bg-elevated: #ffffff;
-  --bg-muted: #eef5f3;
-  --fg: #14211f;
-  --fg-muted: #52625e;
-  --border: #d7e5e1;
-  --primary: #0f766e;
-  --primary-soft: #d9f0ec;
-  --accent: #d97706;
-  --danger: #dc2626;
-  --success: #16a34a;
-  --code-bg: #f3f7f6;
-  --shadow: 0 1px 2px rgba(20, 33, 31, 0.04), 0 8px 24px rgba(20, 33, 31, 0.04);
+  --bg-muted: #ebebeb;
+  --fg: #0a0a0a;
+  --fg-muted: #525252;
+  --border: #d4d4d4;
+  --primary: #000000;
+  --primary-soft: #e5e5e5;
+  --accent: #000000;
+  --danger: #404040;
+  --success: #262626;
+  --code-bg: #f0f0f0;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04);
   --radius: 14px;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0f1716;
-  --bg-elevated: #162120;
-  --bg-muted: #1a2927;
-  --fg: #ecf5f3;
-  --fg-muted: #9fb1ac;
-  --border: #29413d;
-  --primary: #2dd4bf;
-  --primary-soft: #163b37;
-  --accent: #fbbf24;
-  --danger: #f87171;
-  --success: #4ade80;
-  --code-bg: #12201e;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 10px 28px rgba(0, 0, 0, 0.24);
+  --bg: #0a0a0a;
+  --bg-elevated: #171717;
+  --bg-muted: #1f1f1f;
+  --fg: #fafafa;
+  --fg-muted: #a3a3a3;
+  --border: #2e2e2e;
+  --primary: #ffffff;
+  --primary-soft: #262626;
+  --accent: #ffffff;
+  --danger: #a3a3a3;
+  --success: #d4d4d4;
+  --code-bg: #141414;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.4);
   color-scheme: dark;
 }
 
@@ -120,7 +120,6 @@ pre {
   outline-offset: 2px;
 }
 
-/* Utility-like tokens for use in plain CSS */
 .surface {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -137,5 +136,20 @@ pre {
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #b9cdc8; border-radius: 999px; }
-.dark ::-webkit-scrollbar-thumb { background: #3a5853; }
+::-webkit-scrollbar-thumb { background: #a3a3a3; border-radius: 999px; }
+.dark ::-webkit-scrollbar-thumb { background: #404040; }
+
+.workbench-editor .cm-editor {
+  min-height: 360px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.workbench-editor .cm-scroller {
+  font-family: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+  line-height: 1.6;
+}
+
+.workbench-editor .cm-focused {
+  outline: none;
+}

@@ -11,6 +11,13 @@ export function defaultProgress(): ProgressState {
     completedTopicSlugs: [],
     recentlyStudiedSlugs: [],
     streak: { lastStudyDate: null, count: 0 },
+    completedLessonIds: [],
+    watchedVideoIds: [],
+    savedVideoIds: [],
+    gameXp: 0,
+    gameCompletedIds: [],
+    gameAttempts: {},
+    gameBadges: [],
     updatedAt: new Date().toISOString(),
   };
 }
@@ -26,6 +33,10 @@ export function loadProgress(): ProgressState {
     if (!raw) return defaultProgress();
     const parsed = JSON.parse(raw) as Partial<ProgressState>;
     const base = defaultProgress();
+    const gameAttemptsRaw = (parsed as Partial<ProgressState>).gameAttempts;
+    const gameAttempts = gameAttemptsRaw && typeof gameAttemptsRaw === "object" && !Array.isArray(gameAttemptsRaw)
+      ? (gameAttemptsRaw as Record<string, number>)
+      : {};
     return {
       ...base,
       ...parsed,
@@ -49,6 +60,23 @@ export function loadProgress(): ProgressState {
                   : 0,
             }
           : base.streak,
+      completedLessonIds: isStringArray((parsed as Partial<ProgressState>).completedLessonIds)
+        ? (parsed as Partial<ProgressState>).completedLessonIds!
+        : [],
+      watchedVideoIds: isStringArray((parsed as Partial<ProgressState>).watchedVideoIds)
+        ? (parsed as Partial<ProgressState>).watchedVideoIds!
+        : [],
+      savedVideoIds: isStringArray((parsed as Partial<ProgressState>).savedVideoIds)
+        ? (parsed as Partial<ProgressState>).savedVideoIds!
+        : [],
+      gameXp: typeof (parsed as Partial<ProgressState>).gameXp === "number" ? (parsed as Partial<ProgressState>).gameXp! : 0,
+      gameCompletedIds: isStringArray((parsed as Partial<ProgressState>).gameCompletedIds)
+        ? (parsed as Partial<ProgressState>).gameCompletedIds!
+        : [],
+      gameAttempts,
+      gameBadges: isStringArray((parsed as Partial<ProgressState>).gameBadges)
+        ? (parsed as Partial<ProgressState>).gameBadges!
+        : [],
       updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : base.updatedAt,
     };
   } catch {

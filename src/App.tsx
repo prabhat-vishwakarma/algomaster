@@ -13,6 +13,15 @@ const PatternDetailPage = lazy(() => import("./pages/PatternDetail/PatternDetail
 const VisualizersPage = lazy(() => import("./pages/Visualizers/VisualizersPage"));
 const VisualizerDetailPage = lazy(() => import("./pages/Visualizers/VisualizerDetailPage"));
 const DashboardPage = lazy(() => import("./pages/Dashboard/DashboardPage"));
+const LanguagesPage = lazy(() => import("./pages/Languages/LanguagesPage"));
+const LearnIndexPage = lazy(() => import("./pages/Learn/LearnIndexPage"));
+const LearnLanguagePage = lazy(() => import("./pages/Learn/LearnLanguagePage"));
+const LearnLessonPage = lazy(() => import("./pages/Learn/LearnLessonPage"));
+const VideosPage = lazy(() => import("./pages/Videos/VideosPage"));
+const GamesIndexPage = lazy(() => import("./pages/Games/GamesIndexPage"));
+const GamePlayPage = lazy(() => import("./pages/Games/GamePlayPage"));
+const PlaygroundPage = lazy(() => import("./pages/Playground/PlaygroundPage"));
+const ProblemWorkbenchPage = lazy(() => import("./pages/Playground/ProblemWorkbenchPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFound/NotFoundPage"));
 
 function PageFallback() {
@@ -39,6 +48,15 @@ export function App() {
             <Route path="/patterns/:slug" element={<PatternDetailPage />} />
             <Route path="/visualizers" element={<VisualizersPage />} />
             <Route path="/visualizers/:slug" element={<VisualizerDetailPage />} />
+            <Route path="/languages" element={<LanguagesPage />} />
+            <Route path="/learn" element={<LearnIndexPage />} />
+            <Route path="/learn/:languageId" element={<LearnLanguagePage />} />
+            <Route path="/learn/:languageId/:lessonSlug" element={<LearnLessonPage />} />
+            <Route path="/videos" element={<VideosPage />} />
+            <Route path="/games" element={<GamesIndexPage />} />
+            <Route path="/games/:gameId" element={<GamePlayPage />} />
+            <Route path="/playground" element={<PlaygroundPage />} />
+            <Route path="/playground/:problemSlug" element={<ProblemWorkbenchPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/home" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFoundPage />} />

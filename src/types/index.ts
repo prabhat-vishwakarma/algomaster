@@ -1,5 +1,35 @@
 export type Difficulty = "Easy" | "Medium" | "Hard";
 
+export type LanguageId =
+  | "cpp17"
+  | "python3"
+  | "java17"
+  | "javascript"
+  | "c11"
+  | "csharp";
+
+export type ExecutionStatus =
+  | "available"
+  | "hosted-available"
+  | "hosted-unconfigured"
+  | "experimental"
+  | "reference-only"
+  | "unavailable";
+
+export type ExecutionAdapterKind = "browser-worker" | "hosted-http" | "none";
+
+export interface LanguageDefinition {
+  id: LanguageId;
+  label: string;
+  version: string;
+  editorMode: string;
+  starterFile: string;
+  status: ExecutionStatus;
+  statusNote: string;
+  adapter: ExecutionAdapterKind;
+  hostedFallback: boolean;
+}
+
 export type StageId =
   | "fundamentals"
   | "arrays-strings"
@@ -28,6 +58,14 @@ export interface TopicSection {
   code?: string;
 }
 
+export interface TopicExample {
+  title: string;
+  explanation: string;
+  input?: string;
+  output?: string;
+  code?: string;
+}
+
 export interface Topic {
   id: string;
   slug: string;
@@ -48,12 +86,35 @@ export interface Topic {
   relatedTopicSlugs: string[];
   problemIds: string[];
   visualizerSlug?: string;
+  visualExplanation?: string;
+  examples?: TopicExample[];
+  implementations?: Partial<Record<LanguageId, string>>;
+  practiceProblemIds?: string[];
 }
 
 export interface ProblemExample {
   input: string;
   output: string;
   explanation?: string;
+}
+
+export interface TestCase {
+  id: string;
+  stdin: string;
+  expectedStdout: string;
+  explanation?: string;
+}
+
+export interface VerifiedTag {
+  value: string;
+  sourceUrl: string;
+  verifiedAt: string;
+}
+
+export interface ProblemVerification {
+  by: string;
+  at: string;
+  checks: string[];
 }
 
 export interface Problem {
@@ -73,6 +134,13 @@ export interface Problem {
   spaceComplexity: string;
   externalLinks: { label: string; url: string }[];
   isOriginalPractice: boolean;
+  subtopics?: string[];
+  learningStage?: StageId;
+  starterCodes?: Partial<Record<LanguageId, string>>;
+  solutions?: Partial<Record<LanguageId, string>>;
+  testCases?: TestCase[];
+  companyTags?: VerifiedTag[];
+  verified?: ProblemVerification;
 }
 
 export interface Pattern {
@@ -87,6 +155,9 @@ export interface Pattern {
   templateCpp: string;
   exampleProblemIds: string[];
   relatedTopicSlugs: string[];
+  templates?: Partial<Record<LanguageId, string>>;
+  subtopics?: string[];
+  learningStage?: StageId;
 }
 
 export interface VisualizerStep {
@@ -164,5 +235,88 @@ export interface ProgressState {
     lastStudyDate: string | null; // YYYY-MM-DD
     count: number;
   };
+  completedLessonIds: string[];
+  watchedVideoIds: string[];
+  savedVideoIds: string[];
+  /** Code Games: total XP earned */
+  gameXp?: number;
+  /** Code Games: completed challenge IDs */
+  gameCompletedIds?: string[];
+  /** Code Games: attempts per challenge id */
+  gameAttempts?: Record<string, number>;
+  /** Code Games: earned badge IDs */
+  gameBadges?: string[];
   updatedAt: string;
+}
+
+export interface WorkbenchState {
+  version: 1;
+  selectedLanguage: Partial<Record<string, LanguageId>>;
+  drafts: Record<string, Partial<Record<LanguageId, string>>>;
+  stdin: Record<string, string>;
+  updatedAt: string;
+}
+
+export type ProgrammingLanguageId = "cpp" | "python" | "java" | "javascript" | "c" | "csharp";
+
+export interface LanguageLessonVideoRef {
+  title: string;
+  channel: string;
+  url: string;
+  language?: string;
+  difficulty?: string;
+  note?: string;
+}
+
+export interface LanguageLesson {
+  id: string;
+  slug: string;
+  languageId: ProgrammingLanguageId;
+  level: 1 | 2 | 3 | 4 | 5;
+  levelTitle:
+    | "Fundamentals"
+    | "Core Programming"
+    | "Object-Oriented Programming"
+    | "Data Structures"
+    | "DSA Implementation";
+  title: string;
+  order: number;
+  summary: string;
+  theory: string;
+  whyItExists: string;
+  howItWorks: string;
+  syntax: string;
+  codeExample: string;
+  output: string;
+  explanation: string[];
+  commonMistakes: string[];
+  practiceExercises: string[];
+  relatedDsaSlugs: string[];
+  difficulty?: "Beginner" | "Intermediate" | "Advanced";
+  practicalApplications?: string[];
+  complexityNote?: string;
+  videoResources?: LanguageLessonVideoRef[];
+}
+
+export interface LanguageTrack {
+  id: ProgrammingLanguageId;
+  title: string;
+  shortDescription: string;
+  runtimeNote: string;
+}
+
+export interface VideoResource {
+  id: string;
+  title: string;
+  url: string;
+  channel: string;
+  topicIds: string[]; // DSA topic slugs or language ids like "lang:python"
+  language: string; // programming language or "general"
+  contentLanguage: "English" | "Hindi";
+  difficulty: "Beginner" | "Intermediate" | "Advanced";
+  description: string;
+  recommendationReason: string;
+  type: "primary" | "alternative";
+  verifiedAt: string; // YYYY-MM-DD
+  learningStage?: StageId | "language";
 }

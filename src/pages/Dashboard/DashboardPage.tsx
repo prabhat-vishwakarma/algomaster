@@ -21,6 +21,10 @@ export default function DashboardPage() {
   const medSolved = problems.filter(p=>p.difficulty==="Medium" && progress.solvedProblemIds.includes(p.id)).length;
   const hardSolved = problems.filter(p=>p.difficulty==="Hard" && progress.solvedProblemIds.includes(p.id)).length;
 
+  const gameXp = progress.gameXp ?? 0;
+  const gameCompleted = progress.gameCompletedIds ?? [];
+  const gameAttempts = Object.values(progress.gameAttempts ?? {}).reduce((a, b) => a + b, 0);
+  const gameLevel = Math.floor(gameXp / 100) + 1;
   const recent = progress.recentlyStudiedSlugs.map(s => topics.find(t=>t.slug===s)).filter(Boolean).slice(0,6);
 
   return (
@@ -36,6 +40,27 @@ export default function DashboardPage() {
         <Stat label="Attempted problems" value={String(attempted)} />
         <Stat label="Bookmarked" value={String(bookmarked)} />
         <Stat label="Learning streak" value={`${progress.streak.count} day${progress.streak.count === 1 ? "" : "s"}`} />
+      </div>
+
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <Stat label="Code Games XP" value={`${gameXp}`} />
+        <Stat label="Game level" value={`L${gameLevel}`} />
+        <Stat label="Challenges completed" value={String(gameCompleted.length)} />
+        <Stat label="Game attempts" value={String(gameAttempts)} />
+      </div>
+
+      <div className="mt-6 rounded-2xl border p-6" style={{ borderColor: "var(--border)", background: "var(--bg-elevated)" }}>
+        <div className="flex items-center justify-between gap-4 flex-wrap">
+          <div>
+            <h2 className="text-lg font-semibold">Code Games</h2>
+            <p className="mt-2 text-sm" style={{ color: "var(--fg-muted)" }}>Practice output prediction, debugging, ordering, and more.</p>
+          </div>
+          <Link to="/games" className="rounded-xl border px-4 py-2 text-sm font-medium" style={{ borderColor: "var(--border)" }}>Open Code Games</Link>
+        </div>
+        <div className="mt-4 h-3 overflow-hidden rounded-full" style={{ background: "var(--bg-muted)" }}>
+          <div className="h-full rounded-full" style={{ width: `${(gameXp % 100)}%`, background: "var(--fg)" }} />
+        </div>
+        <p className="mt-2 text-xs" style={{ color: "var(--fg-muted)" }}>{gameXp % 100}/100 XP to next game level</p>
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">

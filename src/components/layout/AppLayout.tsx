@@ -5,12 +5,16 @@ import {
   Braces,
   ChartColumn,
   Code2,
+  Gamepad2,
   GraduationCap,
+  Globe,
   House,
   Menu,
   Moon,
+  PlayCircle,
   Search,
   Sun,
+  Terminal,
   X,
 } from "lucide-react";
 import { useTheme } from "../../hooks/useTheme";
@@ -27,6 +31,11 @@ const navItems = [
   { to: "/problems", label: "Problems", icon: Code2 },
   { to: "/patterns", label: "Patterns", icon: Braces },
   { to: "/visualizers", label: "Visualizers", icon: BookOpen },
+  { to: "/learn", label: "Learn Languages", icon: Globe },
+  { to: "/languages", label: "Languages", icon: Code2 },
+  { to: "/videos", label: "Video Center", icon: PlayCircle },
+  { to: "/games", label: "Code Games", icon: Gamepad2 },
+  { to: "/playground", label: "Playground", icon: Terminal },
   { to: "/dashboard", label: "Dashboard", icon: ChartColumn },
 ];
 
@@ -67,7 +76,7 @@ export function AppLayout() {
               {mobileOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
             <NavLink to="/" className="flex items-center gap-2 font-semibold tracking-tight">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl" style={{ background: "var(--primary)", color: "white" }}>
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl" style={{ background: "var(--primary)", color: "var(--bg-elevated)" }}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M5 7.5 10 12l-5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
                   <path d="M12 7h7M12 12h5M12 17h7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
@@ -148,6 +157,8 @@ export function AppLayout() {
                 <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:underline">GitHub</a>
                 <NavLink to="/roadmap" className="hover:underline">Roadmap</NavLink>
                 <NavLink to="/problems" className="hover:underline">Problems</NavLink>
+                <NavLink to="/languages" className="hover:underline">Languages</NavLink>
+                <NavLink to="/playground" className="hover:underline">Playground</NavLink>
                 <NavLink to="/dashboard" className="hover:underline">Progress</NavLink>
               </div>
             </div>

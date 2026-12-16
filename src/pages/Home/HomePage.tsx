@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, CheckCircle2, Code2, LineChart, Play, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, Code2, Gamepad2, LineChart, Play, Sparkles } from "lucide-react";
 import { stages } from "../../data/roadmap";
 import { topics } from "../../data/topics";
 import { problems } from "../../data/problems";
@@ -27,11 +27,14 @@ export default function HomePage() {
               AlgoMaster helps you go from beginner to interview-ready with clear explanations, step-by-step visualizations, and C++ solutions you can actually understand.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/roadmap" className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white" style={{ background: "var(--primary)" }}>
+              <Link to="/roadmap" className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold" style={{ background: "var(--primary)", color: "var(--bg-elevated)" }}>
                 Start Learning <ArrowRight size={16} />
               </Link>
               <Link to="/visualizers/binary-search" className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold" style={{ borderColor: "var(--border)", background: "var(--bg-elevated)" }}>
                 <Play size={16} /> Try a Visualizer
+              </Link>
+              <Link to="/games" className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold" style={{ borderColor: "var(--border)", background: "var(--bg-elevated)" }}>
+                <Gamepad2 size={16} /> Code Games
               </Link>
             </div>
             <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
